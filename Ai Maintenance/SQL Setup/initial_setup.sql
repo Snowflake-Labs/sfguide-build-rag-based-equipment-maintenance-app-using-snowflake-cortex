@@ -1,7 +1,24 @@
-CREATE DATABASE LLM;
-CREATE SCHEMA RAG;
-CREATE STAGE REPAIR_MANUALS;
+USE ROLE ACCOUNTADMIN;
 
---Upload repair manuals via GUI to the stage you just created
+CREATE OR REPLACE ADAPTIVE WAREHOUSE AD_WH
+    WITH MAX_QUERY_PERFORMANCE_LEVEL = MEDIUM
+         QUERY_THROUGHPUT_MULTIPLIER = 2
+    AUTO_SUSPEND = 300;
 
-LIST @repair_manuals;
+-- Adaptive Warehouses need Enterprise Edition (or higher) in a supported region.
+-- Otherwise, use a standard warehouse instead:
+-- CREATE OR REPLACE WAREHOUSE AD_WH WAREHOUSE_SIZE = MEDIUM AUTO_SUSPEND = 300;
+
+CREATE OR REPLACE DATABASE LLM;
+CREATE OR REPLACE SCHEMA RAG;
+
+USE LLM.RAG;
+
+CREATE OR REPLACE STAGE REPAIR_MANUALS
+    DIRECTORY = (ENABLE = TRUE)
+    ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE');
+
+--Upload repair manuals via GUI to the stage you just created, then refresh its directory table
+
+ALTER STAGE REPAIR_MANUALS REFRESH;
+SELECT relative_path, size FROM DIRECTORY(@REPAIR_MANUALS);
