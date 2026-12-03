@@ -23,6 +23,11 @@ CREATE OR REPLACE ADAPTIVE WAREHOUSE AD_WH
     WITH MAX_QUERY_PERFORMANCE_LEVEL = MEDIUM
          QUERY_THROUGHPUT_MULTIPLIER = 2
     AUTO_SUSPEND = 300;
+
+-- Adaptive Warehouses need Enterprise Edition (or higher) in a supported region.
+-- Otherwise, use a standard warehouse instead:
+-- CREATE OR REPLACE WAREHOUSE AD_WH WAREHOUSE_SIZE = MEDIUM AUTO_SUSPEND = 300;
+
 CREATE OR REPLACE DATABASE LLM;
 CREATE OR REPLACE SCHEMA RAG;
 
@@ -140,7 +145,7 @@ INSERT INTO repair_logs (date_reported, equipment_model, equipment_id, problem_r
 ('2026-02-16 09:42:31', 'Otto 1500', 'AGV-001', 'Hydraulic System Overpressure', 'Adjusted hydraulic system and replaced faulty pressure valves. Ensured safe and stable operation.'),
 ('2026-10-29 23:44:57', 'Otto 600', 'AGV-003', 'Erratic Forklift Movement', 'Repaired damaged forklift steering components and recalibrated steering controls. Ensured smooth and accurate movement.'),('2026-11-21 18:35:09', 'Otto 600', 'AGV-002', 'Motor Torque Fluctuations', 'Replaced worn motor brushes and serviced motor components. Calibrated motor for consistent torque output.'),
 ('2026-07-04 14:22:33', 'Otto Forklift', 'AGV-005', 'Control Software Hangs', 'Diagnosed software hanging issue, optimized system resources, and applied software updates. Conducted stress tests for reliability.'),
-('2026-12-13 21:16:49', 'Otto 1500', 'AGV-004', 'Path Deviation in Navigation', 'Updated navigation algorithms and recalibrated wheel encoders. Performed path accuracy tests in different layouts.'),
+('2026-11-13 21:16:49', 'Otto 1500', 'AGV-004', 'Path Deviation in Navigation', 'Updated navigation algorithms and recalibrated wheel encoders. Performed path accuracy tests in different layouts.'),
 ('2026-08-10 10:55:43', 'Otto 100', 'AGV-012', 'Steering Response Delay', 'Diagnosed and fixed the delay in steering response. Calibrated the steering system for immediate and accurate response.'),
 ('2026-05-15 16:11:28', 'Otto Forklift', 'AGV-009', 'Unresponsive Touch Panel', 'Replaced the touch panel and updated the interface software. Tested for user interaction and responsiveness.'),
 ('2026-08-31 02:54:20', 'Otto 100', 'AGV-003', 'Charging System Inefficiency', 'Upgraded the charging system components and optimized charging algorithms for faster and more efficient charging.'),
@@ -150,7 +155,7 @@ INSERT INTO repair_logs (date_reported, equipment_model, equipment_id, problem_r
 ('2026-04-30 01:03:03', 'Otto 600', 'AGV-002', 'Laser Scanner Inaccuracy', 'Calibrated laser scanners and updated scanning software. Ensured precise environmental mapping and obstacle detection.'),
 ('2026-03-14 13:15:52', 'Otto Forklift', 'AGV-006', 'Conveyor Belt Misalignment', 'Realigned the conveyor belt and adjusted tension settings. Conducted operational tests for smooth and consistent movement.'),
 ('2026-11-14 08:11:58', 'Otto 1500', 'AGV-012', 'Forklift Sensor Misalignment', 'Realigned forklift sensors and calibrated for precise object positioning and handling.'),
-('2026-12-24 22:35:13', 'Otto 600', 'AGV-008', 'Erratic Forklift Movement', 'Repaired damaged forklift steering components and recalibrated steering controls. Ensured smooth and accurate movement.'),
+('2026-11-24 22:35:13', 'Otto 600', 'AGV-008', 'Erratic Forklift Movement', 'Repaired damaged forklift steering components and recalibrated steering controls. Ensured smooth and accurate movement.'),
 ('2026-09-20 08:08:16', 'Otto 100', 'AGV-007', 'Hydraulic System Overpressure', 'Adjusted hydraulic system pressure settings and replaced faulty pressure valves. Ensured safe and stable operation.'),
 ('2026-10-20 00:37:29', 'Otto 600', 'AGV-003', 'Forklift Sensor Misalignment', 'Performed alignment on forklift sensors and calibrated for precise object positioning and handling.'),('2026-08-20 12:49:44', 'Otto 1500', 'AGV-008', 'Control Software Hangs', 'Diagnosed software hanging issue, optimized system resources, and applied software updates. Conducted stress tests for reliability.'),
 ('2026-07-08 03:37:26', 'Otto 1500', 'AGV-002', 'Wireless Receiver Malfunction', 'Replaced faulty wireless receiver and updated communication protocols. Ensured robust signal reception.'),
@@ -281,12 +286,20 @@ SELECT SNOWFLAKE.CORTEX.DATA_AGENT_RUN(
 ----------------------------------------------------------------------
 USE ROLE ACCOUNTADMIN;
 
+-- Check whether your account already has a Snowflake CoWork object.
+-- If it has one with a different name, use that name below.
+SHOW SNOWFLAKE INTELLIGENCES;
+
+-- Creates the object on accounts that don't have one yet (e.g. a new trial); does nothing otherwise.
+CREATE SNOWFLAKE INTELLIGENCE IF NOT EXISTS SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT;
+
 ALTER SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT ADD AGENT LLM.RAG.REPAIR_ASSISTANT;
 
 -- Role your technicians use in Snowflake CoWork. PUBLIC lets everyone in the account use it;
 -- change it to a narrower role to restrict access.
 SET cowork_role = 'PUBLIC';
 
+GRANT USAGE ON SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT TO ROLE IDENTIFIER($cowork_role);
 GRANT USAGE ON DATABASE LLM TO ROLE IDENTIFIER($cowork_role);
 GRANT USAGE ON SCHEMA LLM.RAG TO ROLE IDENTIFIER($cowork_role);
 GRANT USAGE ON CORTEX SEARCH SERVICE LLM.RAG.REPAIR_MANUALS_SEARCH TO ROLE IDENTIFIER($cowork_role);
