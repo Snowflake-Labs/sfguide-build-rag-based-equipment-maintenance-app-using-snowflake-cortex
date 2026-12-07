@@ -38,11 +38,6 @@ CREATE OR REPLACE STAGE REPAIR_MANUALS
     DIRECTORY = (ENABLE = TRUE)
     ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE');
 
--- Grant Cortex access to your user (replace your_user with your Snowflake user name)
-CREATE ROLE IF NOT EXISTS cortex_user_role;
-GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE cortex_user_role;
-GRANT ROLE cortex_user_role TO USER your_user;
-
 --Upload the four repair manuals via Snowsight (Data > Databases > LLM > RAG > Stages > REPAIR_MANUALS > + Files)
 --then refresh the directory table so it sees the new files
 USE LLM.RAG;
@@ -143,7 +138,8 @@ INSERT INTO repair_logs (date_reported, equipment_model, equipment_id, problem_r
 ('2026-09-30 04:42:47', 'Otto 100', 'AGV-011', 'Wireless Receiver Malfunction', 'Replaced faulty wireless receiver and updated communication protocols. Ensured robust signal reception.'),
 ('2026-09-27 05:01:16', 'Otto Forklift', 'AGV-006', 'Inadequate Lifting Force', 'Adjusted the hydraulic pressure settings and replaced weak hydraulic pistons. Tested lifting capacity with maximum load.'),
 ('2026-02-16 09:42:31', 'Otto 1500', 'AGV-001', 'Hydraulic System Overpressure', 'Adjusted hydraulic system and replaced faulty pressure valves. Ensured safe and stable operation.'),
-('2026-10-29 23:44:57', 'Otto 600', 'AGV-003', 'Erratic Forklift Movement', 'Repaired damaged forklift steering components and recalibrated steering controls. Ensured smooth and accurate movement.'),('2026-11-21 18:35:09', 'Otto 600', 'AGV-002', 'Motor Torque Fluctuations', 'Replaced worn motor brushes and serviced motor components. Calibrated motor for consistent torque output.'),
+('2026-10-29 23:44:57', 'Otto 600', 'AGV-003', 'Erratic Forklift Movement', 'Repaired damaged forklift steering components and recalibrated steering controls. Ensured smooth and accurate movement.'),
+('2026-11-21 18:35:09', 'Otto 600', 'AGV-002', 'Motor Torque Fluctuations', 'Replaced worn motor brushes and serviced motor components. Calibrated motor for consistent torque output.'),
 ('2026-07-04 14:22:33', 'Otto Forklift', 'AGV-005', 'Control Software Hangs', 'Diagnosed software hanging issue, optimized system resources, and applied software updates. Conducted stress tests for reliability.'),
 ('2026-11-13 21:16:49', 'Otto 1500', 'AGV-004', 'Path Deviation in Navigation', 'Updated navigation algorithms and recalibrated wheel encoders. Performed path accuracy tests in different layouts.'),
 ('2026-08-10 10:55:43', 'Otto 100', 'AGV-012', 'Steering Response Delay', 'Diagnosed and fixed the delay in steering response. Calibrated the steering system for immediate and accurate response.'),
@@ -157,7 +153,8 @@ INSERT INTO repair_logs (date_reported, equipment_model, equipment_id, problem_r
 ('2026-11-14 08:11:58', 'Otto 1500', 'AGV-012', 'Forklift Sensor Misalignment', 'Realigned forklift sensors and calibrated for precise object positioning and handling.'),
 ('2026-11-24 22:35:13', 'Otto 600', 'AGV-008', 'Erratic Forklift Movement', 'Repaired damaged forklift steering components and recalibrated steering controls. Ensured smooth and accurate movement.'),
 ('2026-09-20 08:08:16', 'Otto 100', 'AGV-007', 'Hydraulic System Overpressure', 'Adjusted hydraulic system pressure settings and replaced faulty pressure valves. Ensured safe and stable operation.'),
-('2026-10-20 00:37:29', 'Otto 600', 'AGV-003', 'Forklift Sensor Misalignment', 'Performed alignment on forklift sensors and calibrated for precise object positioning and handling.'),('2026-08-20 12:49:44', 'Otto 1500', 'AGV-008', 'Control Software Hangs', 'Diagnosed software hanging issue, optimized system resources, and applied software updates. Conducted stress tests for reliability.'),
+('2026-10-20 00:37:29', 'Otto 600', 'AGV-003', 'Forklift Sensor Misalignment', 'Performed alignment on forklift sensors and calibrated for precise object positioning and handling.'),
+('2026-08-20 12:49:44', 'Otto 1500', 'AGV-008', 'Control Software Hangs', 'Diagnosed software hanging issue, optimized system resources, and applied software updates. Conducted stress tests for reliability.'),
 ('2026-07-08 03:37:26', 'Otto 1500', 'AGV-002', 'Wireless Receiver Malfunction', 'Replaced faulty wireless receiver and updated communication protocols. Ensured robust signal reception.'),
 ('2026-10-12 09:05:07', 'Otto 1500', 'AGV-001', 'Laser Scanner Inaccuracy', 'Calibrated laser scanners and updated scanning software. Ensured precise environmental mapping and obstacle detection.'),
 ('2026-03-12 19:28:34', 'Otto 1500', 'AGV-008', 'Hydraulic System Overpressure', 'Adjusted hydraulic system pressure settings and replaced faulty pressure valves. Ensured safe and stable operation.'),
@@ -171,7 +168,8 @@ INSERT INTO repair_logs (date_reported, equipment_model, equipment_id, problem_r
 ('2026-10-10 23:04:35', 'Otto Forklift', 'AGV-010', 'Unresponsive Touch Panel', 'Replaced the touch panel and updated the interface software. Tested for user interaction and responsiveness.'),
 ('2026-08-01 13:37:16', 'Otto 600', 'AGV-004', 'Cooling Fan Malfunction', 'Replaced malfunctioning cooling fans and cleaned air vents. Tested under load to ensure effective heat dissipation.'),
 ('2026-05-10 17:48:27', 'Otto Forklift', 'AGV-005', 'Battery Overheating', 'Replaced faulty battery cells and improved battery ventilation system. Monitored temperature during charging and operation.'),
-('2026-02-05 12:37:50', 'Otto Forklift', 'AGV-010', 'Charging System Inefficiency', 'Upgraded the charging system components and optimized charging algorithms for faster and more efficient charging.'),('2026-08-24 15:29:05', 'Otto 600', 'AGV-012', 'Inconsistent Conveyor Speed', 'Repaired gearbox in conveyor attachment and adjusted speed control settings. Verified consistent conveyor operation.'),
+('2026-02-05 12:37:50', 'Otto Forklift', 'AGV-010', 'Charging System Inefficiency', 'Upgraded the charging system components and optimized charging algorithms for faster and more efficient charging.'),
+('2026-08-24 15:29:05', 'Otto 600', 'AGV-012', 'Inconsistent Conveyor Speed', 'Repaired gearbox in conveyor attachment and adjusted speed control settings. Verified consistent conveyor operation.'),
 ('2026-03-28 02:59:06', 'Otto Forklift', 'AGV-011', 'Inadequate Lifting Force', 'Adjusted the hydraulic pressure settings and replaced weak hydraulic pistons. Tested lifting capacity with maximum load.'),
 ('2026-08-07 20:55:21', 'Otto 600', 'AGV-007', 'Cooling Fan Malfunction', 'Replaced malfunctioning cooling fans and cleaned air vents. Tested under load to ensure effective heat dissipation.'),
 ('2026-05-24 15:45:35', 'Otto 600', 'AGV-008', 'Charging System Inefficiency', 'Upgraded the charging system components and optimized charging algorithms for faster and more efficient charging.'),
@@ -282,26 +280,42 @@ SELECT SNOWFLAKE.CORTEX.DATA_AGENT_RUN(
 ----------------------------------------------------------------------
 -- Make the agent available in Snowflake CoWork (https://ai.snowflake.com)
 -- Add the agent to Snowflake CoWork so your users can see it.
--- Users also need USAGE on the agent and the objects it uses.
+-- Users need USAGE on the agent and the objects it uses.
 ----------------------------------------------------------------------
 USE ROLE ACCOUNTADMIN;
-
--- Check whether your account already has a Snowflake CoWork object.
--- If it has one with a different name, use that name below.
-SHOW SNOWFLAKE INTELLIGENCES;
-
--- Creates the object on accounts that don't have one yet (e.g. a new trial); does nothing otherwise.
-CREATE SNOWFLAKE INTELLIGENCE IF NOT EXISTS SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT;
-
-ALTER SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT ADD AGENT LLM.RAG.REPAIR_ASSISTANT;
 
 -- Role your technicians use in Snowflake CoWork. PUBLIC lets everyone in the account use it;
 -- change it to a narrower role to restrict access.
 SET cowork_role = 'PUBLIC';
 
-GRANT USAGE ON SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT TO ROLE IDENTIFIER($cowork_role);
 GRANT USAGE ON DATABASE LLM TO ROLE IDENTIFIER($cowork_role);
 GRANT USAGE ON SCHEMA LLM.RAG TO ROLE IDENTIFIER($cowork_role);
 GRANT USAGE ON CORTEX SEARCH SERVICE LLM.RAG.REPAIR_MANUALS_SEARCH TO ROLE IDENTIFIER($cowork_role);
 GRANT USAGE ON CORTEX SEARCH SERVICE LLM.RAG.REPAIR_LOGS_SEARCH TO ROLE IDENTIFIER($cowork_role);
 GRANT USAGE ON AGENT LLM.RAG.REPAIR_ASSISTANT TO ROLE IDENTIFIER($cowork_role);
+
+-- If your account has a Snowflake CoWork object, CoWork lists only the agents added to it,
+-- so add this agent and grant USAGE on the object. Without the object, CoWork already lists
+-- every agent your users can access, so this block does nothing. It never creates the object:
+-- creating one would hide every other agent in the account from CoWork.
+EXECUTE IMMEDIATE $$
+DECLARE
+    si_name STRING;
+BEGIN
+    SHOW SNOWFLAKE INTELLIGENCES;
+    SELECT MAX("name") INTO :si_name FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()));
+    IF (si_name IS NULL) THEN
+        RETURN 'No Snowflake CoWork object in this account: skipped. CoWork lists every agent your users can access.';
+    END IF;
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER SNOWFLAKE INTELLIGENCE "' || si_name || '" ADD AGENT LLM.RAG.REPAIR_ASSISTANT';
+    EXCEPTION
+        WHEN STATEMENT_ERROR THEN
+            IF (NOT CONTAINS(SQLERRM, 'already present')) THEN
+                RAISE;
+            END IF;
+    END;
+    EXECUTE IMMEDIATE 'GRANT USAGE ON SNOWFLAKE INTELLIGENCE "' || si_name || '" TO ROLE IDENTIFIER(''' || $cowork_role || ''')';
+    RETURN 'Added LLM.RAG.REPAIR_ASSISTANT to ' || si_name || ' and granted USAGE to ' || $cowork_role;
+END;
+$$;
