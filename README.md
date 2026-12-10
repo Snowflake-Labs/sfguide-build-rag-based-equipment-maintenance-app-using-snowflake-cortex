@@ -24,7 +24,7 @@ The app goes from downloaded maintenance manuals to an interactive assistant tha
 
 1. Run `initial_setup.sql` in a Snowsight worksheet.
 2. Upload the four PDFs from `Repair Manuals/` to the `LLM.RAG.REPAIR_MANUALS` stage.
-3. Run `Snowflake.sql` in a single worksheet, starting at `ALTER STAGE REPAIR_MANUALS REFRESH` (the setup statements above it replace the stage and would delete the uploaded files). Replace `your_user` in the role grant with your Snowflake user name.
+3. Run `Snowflake.sql` in a Snowsight worksheet using the `ACCOUNTADMIN` role. Start at the `USE LLM.RAG` statement immediately before `USE WAREHOUSE AD_WH` and continue through the rest of the script in that worksheet. Skip the earlier setup statements: they replace the stage and delete the uploaded files.
 4. Open [Snowflake CoWork](https://ai.snowflake.com) and chat with the `AI-Guided Equipment Repair` agent. The end of `Snowflake.sql` adds the agent to your account's Snowflake CoWork object (if it has one) and grants access to the role set in `cowork_role`.
 5. When you are done, run `teardown.sql`.
 
